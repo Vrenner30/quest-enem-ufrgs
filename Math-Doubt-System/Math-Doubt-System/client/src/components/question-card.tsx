@@ -70,27 +70,45 @@ export function QuestionCard({ question, onVote, isPending, hasVoted, teacherMod
         </div>
 
         {/* Contexto */}
-        {question.context && (
-          <div className="prose prose-slate max-w-none mb-6 bg-slate-50/50 p-6 rounded-xl border border-slate-100">
-            <ReactMarkdown>{question.context}</ReactMarkdown>
-          </div>
-        )}
+{question.context && (
+  <div className="prose prose-slate max-w-none mb-6 bg-slate-50/50 p-6 rounded-xl border border-slate-100">
+    <ReactMarkdown
+      components={{
+        img: ({ src, alt }) => (
+          <img
+            src={src}
+            alt={alt}
+            className="inline-block max-h-12 max-w-xs object-contain align-middle my-1"
+          />
+        ),
+      }}
+    >
+      {question.context}
+    </ReactMarkdown>
+  </div>
+)}
 
-        {/* Imagens */}
-        {question.files && question.files.length > 0 && (
-          <div className="mb-6 grid gap-4">
-            {question.files
-              .filter((file) => file?.url && file.url !== "undefined")
-              .map((file, idx) => (
-                <img
-                  key={idx}
-                  src={file.url}
-                  alt={`Figura ${idx + 1}`}
-                  className="rounded-lg border border-slate-200 shadow-sm w-full h-auto"
-                />
-              ))}
-          </div>
-        )}
+        {/* Imagens extras (files) */}
+{question.files && question.files.length > 0 && (
+  <div className="mb-6 grid gap-4">
+    {(question.files as any[])
+      .filter((file) => {
+        const url = typeof file === "string" ? file : file?.url;
+        return url && url !== "undefined";
+      })
+      .map((file, idx) => {
+        const url = typeof file === "string" ? file : file?.url;
+        return (
+          <img
+            key={idx}
+            src={url}
+            alt={`Figura ${idx + 1}`}
+            className="rounded-lg border border-slate-200 shadow-sm max-w-md h-auto mx-auto"
+          />
+        );
+      })}
+  </div>
+)}
 
         {/* Enunciado das alternativas */}
         {(question as any).alternativesIntroduction && (
@@ -123,7 +141,17 @@ export function QuestionCard({ question, onVote, isPending, hasVoted, teacherMod
                     alt.letter
                   )}
                 </span>
-                <span className="text-slate-700 pt-1">{alt.text}</span>
+
+                {/* Imagem ou texto da alternativa */}
+                {(alt as any).file ? (
+                  <img
+                    src={(alt as any).file}
+                    alt={`Alternativa ${alt.letter}`}
+                    className="max-h-16 object-contain"
+                  />
+                ) : (
+                  <span className="text-slate-700 pt-1">{alt.text}</span>
+                )}
               </div>
             ))}
           </div>

@@ -15,8 +15,8 @@ export const api = {
       path: '/api/tickets/vote' as const,
       input: insertTicketSchema,
       responses: {
-        200: z.custom<typeof tickets.$inferSelect>(), // Returns updated ticket
-        201: z.custom<typeof tickets.$inferSelect>(), // Returns new ticket
+        200: z.custom<typeof tickets.$inferSelect>(),
+        201: z.custom<typeof tickets.$inferSelect>(),
         400: z.object({ message: z.string() }),
       },
     },

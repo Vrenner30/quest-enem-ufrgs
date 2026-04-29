@@ -41,7 +41,7 @@ export interface EnemQuestion {
   discipline: string;
   year: number;
   files: Array<{ url: string }>;
-  alternatives: Array<{ letter: string; text: string }>;
+  alternatives: Array<{ letter: string; text: string | null; file?: string | null }>;
   alternativesIntroduction?: string;
   correctAlternative?: string;
 }
